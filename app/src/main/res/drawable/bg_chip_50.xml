@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/ripple">
+    <item>
+        <selector>
+            <item android:state_selected="true">
+                <layer-list>
+                    <item>
+                        <shape android:shape="oval">
+                            <solid android:color="@color/vip_neon_gold" />
+                        </shape>
+                    </item>
+                    <item android:bottom="3dp" android:left="3dp" android:right="3dp" android:top="3dp">
+                        <shape android:shape="oval">
+                            <solid android:color="@color/chip_50" />
+                        </shape>
+                    </item>
+                    <item android:bottom="5dp" android:left="5dp" android:right="5dp" android:top="5dp">
+                        <shape android:shape="oval">
+                            <stroke android:width="4dp" android:color="#FFF5F1E6" android:dashGap="6dp" android:dashWidth="6dp" />
+                        </shape>
+                    </item>
+                    <item android:bottom="11dp" android:left="11dp" android:right="11dp" android:top="11dp">
+                        <shape android:shape="oval">
+                            <gradient android:centerY="0.35" android:endColor="#FF6E0D0D" android:gradientRadius="22dp" android:startColor="@color/chip_50" android:type="radial" />
+                            <stroke android:width="1dp" android:color="#CCFFFFFF" />
+                        </shape>
+                    </item>
+                </layer-list>
+            </item>
+            <item>
+                <layer-list>
+                    <item android:bottom="3dp" android:left="3dp" android:right="3dp" android:top="3dp">
+                        <shape android:shape="oval">
+                            <solid android:color="@color/chip_50" />
+                            <stroke android:width="1dp" android:color="#66000000" />
+                        </shape>
+                    </item>
+                    <item android:bottom="5dp" android:left="5dp" android:right="5dp" android:top="5dp">
+                        <shape android:shape="oval">
+                            <stroke android:width="4dp" android:color="#B3F5F1E6" android:dashGap="6dp" android:dashWidth="6dp" />
+                        </shape>
+                    </item>
+                    <item android:bottom="11dp" android:left="11dp" android:right="11dp" android:top="11dp">
+                        <shape android:shape="oval">
+                            <gradient android:centerY="0.35" android:endColor="#FF6E0D0D" android:gradientRadius="22dp" android:startColor="@color/chip_50" android:type="radial" />
+                            <stroke android:width="1dp" android:color="#80FFFFFF" />
+                        </shape>
+                    </item>
+                </layer-list>
+            </item>
+        </selector>
+    </item>
+</ripple>

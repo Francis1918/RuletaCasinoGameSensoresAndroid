@@ -2,4 +2,45 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta Casino Clásico -->
+    <color name="classic_mahogany">#FF4E2312</color>
+    <color name="classic_mahogany_dark">#FF2A0E06</color>
+    <color name="classic_mahogany_light">#FF86431F</color>
+    <color name="classic_felt">#FF0B4D32</color>
+    <color name="classic_gold">#FFD4AF37</color>
+    <color name="classic_gold_light">#FFF6DF8E</color>
+    <color name="classic_gold_dark">#FF8A6A18</color>
+    <color name="pocket_red">#FFB71C1C</color>
+    <color name="pocket_black">#FF141414</color>
+    <color name="pocket_green">#FF1B7E43</color>
+
+    <!-- Paleta Modo VIP Nocturno -->
+    <color name="vip_obsidian">#FF0E1117</color>
+    <color name="vip_velvet">#FF090D12</color>
+    <color name="vip_neon_gold">#FFFFD54F</color>
+    <color name="vip_cyan">#FF00E5FF</color>
+    <color name="vip_red">#FFD32F45</color>
+    <color name="vip_black">#FF171C27</color>
+    <color name="vip_green">#FF12A35B</color>
+
+    <!-- Interfaz -->
+    <color name="text_primary">#FFF5F1E6</color>
+    <color name="text_secondary">#FFB9B3A4</color>
+    <color name="glass_fill">#B00B1014</color>
+    <color name="glass_fill_strong">#E60B0F15</color>
+    <color name="glass_stroke">#40FFFFFF</color>
+    <color name="glass_highlight">#1AFFFFFF</color>
+    <color name="ripple">#55FFFFFF</color>
+
+    <!-- Estados -->
+    <color name="magnet_magenta">#FFFF4FD8</color>
+    <color name="alert_red">#FFFF5252</color>
+    <color name="win_green">#FF69F0AE</color>
+    <color name="accel_amber">#FFFFC107</color>
+
+    <!-- Fichas -->
+    <color name="chip_10">#FF1565C0</color>
+    <color name="chip_50">#FFC62828</color>
+    <color name="chip_100">#FF212121</color>
 </resources>

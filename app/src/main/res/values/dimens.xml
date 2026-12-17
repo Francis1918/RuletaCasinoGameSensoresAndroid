@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="header_button_size">40dp</dimen>
+    <dimen name="history_ball_size">26dp</dimen>
+    <dimen name="chip_size">52dp</dimen>
+    <dimen name="bet_button_height">52dp</dimen>
+    <dimen name="action_button_height">40dp</dimen>
+    <dimen name="panel_margin">8dp</dimen>
+    <dimen name="graph_height">104dp</dimen>
+</resources>

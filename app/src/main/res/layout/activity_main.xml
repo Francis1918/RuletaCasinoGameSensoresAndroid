@@ -1,19 +1,299 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
     tools:context=".MainActivity">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <!-- Zona superior: título y controles -->
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="4dp">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/titleText"
+                android:layout_width="match_parent"
+                android:layout_height="28dp"
+                android:autoSizeMaxTextSize="21sp"
+                android:autoSizeMinTextSize="12sp"
+                android:autoSizeTextType="uniform"
+                android:fontFamily="serif"
+                android:gravity="center_vertical"
+                android:letterSpacing="0.06"
+                android:maxLines="1"
+                android:shadowColor="@color/black"
+                android:shadowDy="3"
+                android:shadowRadius="6"
+                android:text="@string/title_main"
+                android:textColor="@color/classic_gold"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="@string/subtitle_main"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/lightModeButton"
+            style="@style/Widget.Roulette.HeaderButton"
+            android:contentDescription="@string/cd_light_mode"
+            android:src="@drawable/ic_light_auto" />
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/telemetryButton"
+            style="@style/Widget.Roulette.HeaderButton"
+            android:contentDescription="@string/cd_telemetry"
+            android:src="@drawable/ic_telemetry" />
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/calibrateButton"
+            style="@style/Widget.Roulette.HeaderButton"
+            android:contentDescription="@string/cd_calibrate"
+            android:src="@drawable/ic_calibrate" />
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/soundButton"
+            style="@style/Widget.Roulette.HeaderButton"
+            android:contentDescription="@string/cd_sound"
+            android:src="@drawable/ic_sound_on" />
+    </LinearLayout>
+
+    <!-- Últimos 10 resultados -->
+    <LinearLayout
+        android:id="@+id/historyStrip"
+        android:layout_width="wrap_content"
+        android:layout_height="34dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_metal_frame"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp" />
+
+    <!-- Zona central: la ruleta -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <com.example.ruletacasinosensoresandroid.RouletteWheelView
+            android:id="@+id/wheelView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/statusBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="4dp"
+            android:accessibilityLiveRegion="polite"
+            android:background="@drawable/bg_status_badge"
+            android:drawablePadding="8dp"
+            android:gravity="center"
+            android:maxLines="2"
+            android:minHeight="36dp"
+            android:paddingStart="16dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="6dp"
+            android:text="@string/status_ready"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <include
+            android:id="@+id/telemetry"
+            layout="@layout/view_telemetry"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/panel_margin"
+            android:layout_marginTop="2dp"
+            android:layout_marginEnd="@dimen/panel_margin"
+            android:layout_marginBottom="2dp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <!-- Zona inferior: fichas, saldo y apuestas -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/panel_margin"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="@dimen/panel_margin"
+        android:layout_marginBottom="@dimen/panel_margin"
+        android:background="@drawable/bg_glass_card"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/chip10"
+                style="@style/Widget.Roulette.Chip"
+                android:background="@drawable/bg_chip_10"
+                android:text="@string/chip_10" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/chip50"
+                style="@style/Widget.Roulette.Chip"
+                android:background="@drawable/bg_chip_50"
+                android:text="@string/chip_50" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/chip100"
+                style="@style/Widget.Roulette.Chip"
+                android:background="@drawable/bg_chip_100"
+                android:text="@string/chip_100" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:orientation="vertical"
+                android:layout_marginEnd="6dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.2"
+                    android:text="@string/balance_label"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp" />
+
+                <TextView
+                    android:id="@+id/balanceText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:textColor="@color/classic_gold"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    tools:text="$1,000" />
+
+                <TextView
+                    android:id="@+id/onTableText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="11sp"
+                    tools:text="En mesa: $0" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/betRed"
+                style="@style/Widget.Roulette.BetButton"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_bet_red" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/betBlack"
+                style="@style/Widget.Roulette.BetButton"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_bet_black" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/betEven"
+                style="@style/Widget.Roulette.BetButton"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_bet_black" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/betOdd"
+                style="@style/Widget.Roulette.BetButton"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_bet_black" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/betZero"
+                style="@style/Widget.Roulette.BetButton"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_bet_green" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/betNumber"
+                style="@style/Widget.Roulette.BetButton"
+                android:background="@drawable/bg_bet_red" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/clearButton"
+                style="@style/Widget.Roulette.Button"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/action_button_height"
+                android:layout_weight="1"
+                android:background="@drawable/bg_button_secondary"
+                android:text="@string/button_clear" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/rechargeButton"
+                style="@style/Widget.Roulette.Button"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/action_button_height"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1.4"
+                android:background="@drawable/bg_bet_gold"
+                android:drawableStart="@drawable/ic_reload"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:textColor="@color/black"
+                android:visibility="gone" />
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/launchButton"
+                style="@style/Widget.Roulette.Button"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/action_button_height"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_button_secondary"
+                android:drawableStart="@drawable/ic_launch_ball"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="@string/button_launch" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

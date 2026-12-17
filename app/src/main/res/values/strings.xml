@@ -1,3 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">RuletaCasinoSensoresAndroid</string>
+    <string name="app_name">Grand Roulette: Física Real</string>
+
+    <!-- Cabecera -->
+    <string name="title_main">GRAND ROULETTE</string>
+    <string name="subtitle_main">Física real · Ruleta europea</string>
+    <string name="cd_light_mode">Cambiar modo de luz: Auto, Clásico o VIP</string>
+    <string name="cd_telemetry">Mostrar u ocultar la telemetría</string>
+    <string name="cd_calibrate">Calibrar nivel y campo magnético</string>
+    <string name="cd_sound">Activar o silenciar el sonido</string>
+    <string name="cd_close">Cerrar telemetría</string>
+    <string name="cd_wheel">Ruleta europea de 37 casillas</string>
+    <string name="cd_history_item">Resultado anterior: %1$d %2$s</string>
+    <string name="cd_history_empty">Sin resultado todavía</string>
+    <string name="history_empty">·</string>
+
+    <!-- Colores de casilla -->
+    <string name="color_red">Rojo</string>
+    <string name="color_black">Negro</string>
+    <string name="color_green">Verde</string>
+
+    <!-- Apuestas -->
+    <string name="chip_10">$10</string>
+    <string name="chip_50">$50</string>
+    <string name="chip_100">$100</string>
+    <string name="balance_label">SALDO</string>
+    <string name="balance_value">$%1$,d</string>
+    <string name="on_table">En mesa: $%1$,d</string>
+    <string name="bet_red">ROJO</string>
+    <string name="bet_black">NEGRO</string>
+    <string name="bet_even">PAR</string>
+    <string name="bet_odd">IMPAR</string>
+    <string name="bet_zero">0</string>
+    <string name="bet_number">#</string>
+    <string name="bet_label">%1$s\n%2$s</string>
+    <string name="bet_multiplier">%1$dx</string>
+    <string name="bet_amount">$%1$d</string>
+    <string name="button_clear">Limpiar</string>
+    <string name="button_recharge">Recargar $%1$,d</string>
+    <string name="button_launch">Lanzar</string>
+
+    <!-- Estado del juego -->
+    <string name="status_ready">Gira plano y sacude para lanzar</string>
+    <string name="status_spinning">La bola corre por el carril…</string>
+    <string name="status_deflectors">¡Rebotando en los diamantes!</string>
+    <string name="status_settling">Buscando casilla…</string>
+    <string name="status_tilt_aborted">MESA DESNIVELADA — TIRO ANULADO</string>
+    <string name="status_tilted_idle">Mesa inclinada %1$d° · nivélala o calibra</string>
+    <string name="status_magnet">IMÁN DETECTADO (+%1$d µT)</string>
+    <string name="status_magnet_absolute">IMÁN DETECTADO (%1$d µT)</string>
+    <string name="status_result">Salió el %1$d %2$s</string>
+    <string name="status_win">%1$d %2$s · GANASTE +$%3$,d</string>
+    <string name="status_lose">%1$d %2$s · PERDISTE -$%3$,d</string>
+    <string name="status_push">%1$d %2$s · Recuperas tu apuesta</string>
+
+    <!-- Mensajes breves -->
+    <string name="msg_calibrated">Base calibrada: nivel 0° y %1$d µT</string>
+    <string name="msg_calibrated_level">Nivel calibrado en 0°</string>
+    <string name="msg_calibrate_wait">Esperando lecturas de los sensores…</string>
+    <string name="msg_no_funds">Saldo insuficiente para esa ficha</string>
+    <string name="msg_no_bets">No hay apuestas que limpiar</string>
+    <string name="msg_bets_cleared">Apuestas devueltas al saldo</string>
+    <string name="msg_bet_placed">+$%1$d a %2$s</string>
+    <string name="msg_locked">Espera a que termine la tirada</string>
+    <string name="msg_recharged">Saldo recargado</string>
+    <string name="msg_sound_on">Sonido activado</string>
+    <string name="msg_sound_off">Sonido silenciado</string>
+    <string name="msg_mode_auto">Modo Auto Luz</string>
+    <string name="msg_mode_classic">Modo Casino Clásico</string>
+    <string name="msg_mode_vip">Modo VIP Nocturno</string>
+    <string name="msg_mode_auto_no_light">Auto Luz sin señal del sensor: se usa Clásico</string>
+
+    <!-- Selector de número -->
+    <string name="dialog_number_title">Apuesta a un número</string>
+    <string name="dialog_number_hint">Ficha $%1$d · Saldo $%2$,d · paga 36x</string>
+    <string name="dialog_number_cell">%1$d\n$%2$d</string>
+    <string name="dialog_cancel">Cancelar</string>
+
+    <!-- Telemetría -->
+    <string name="tm_title">TELEMETRÍA</string>
+    <string name="tm_manager">SensorManager: %1$s · %2$s</string>
+    <string name="tm_active">ACTIVO</string>
+    <string name="tm_paused">PAUSADO</string>
+    <string name="tm_sensor_ok">✓ %1$s</string>
+    <string name="tm_sensor_missing">✗ %1$s (no disponible)</string>
+    <string name="sensor_gyro">Giroscopio</string>
+    <string name="sensor_accel">Acelerómetro</string>
+    <string name="sensor_magnet">Magnetómetro</string>
+    <string name="sensor_light">Luz ambiental</string>
+    <string name="tm_readings">%1$s\n%2$s\n%3$s\n%4$s\n%5$s\n%6$s\n%7$s</string>
+    <string name="tm_gyro">GIRO x %1$+.2f y %2$+.2f z %3$+.2f rad/s</string>
+    <string name="tm_accel">ACEL x %1$+.1f y %2$+.1f z %3$+.1f m/s²</string>
+    <string name="tm_linear">     lineal |a| %1$.1f m/s²</string>
+    <string name="tm_tilt">     pitch %1$+.1f° roll %2$+.1f° (%3$.0f°)</string>
+    <string name="tm_magnet">MAG  x %1$+.0f y %2$+.0f z %3$+.0f µT</string>
+    <string name="tm_magnet_total">     |B| %1$.1f base %2$.1f Δ %3$+.1f µT</string>
+    <string name="tm_compass_light">BRÚJULA %1$s · LUZ %2$s</string>
+    <string name="tm_degrees">%1$d°</string>
+    <string name="tm_lux">%1$.0f lux</string>
+    <string name="tm_no_data">—</string>
+    <string name="tm_light_mode">Modo: %1$s → %2$s</string>
+    <string name="mode_auto">Auto Luz</string>
+    <string name="mode_classic">Clásico</string>
+    <string name="mode_vip">VIP Nocturno</string>
+    <string name="mode_auto_no_signal">Auto Luz (sin señal)</string>
+    <string name="tm_rate_label">Muestreo</string>
+    <string name="tm_rate_game">GAME</string>
+    <string name="tm_rate_ui">UI (ahorro)</string>
+    <string name="tm_rate_game_short">GAME</string>
+    <string name="tm_rate_ui_short">UI</string>
+    <string name="tm_anticheat">Anti-Trampa (anula si inclinas &gt; 26°)</string>
+    <string name="tm_calibrate">Calibrar Base</string>
+    <string name="graph_gyro">Giro Z</string>
+    <string name="graph_accel">Acel. lineal</string>
+    <string name="graph_magnet">Δ Magnético</string>
 </resources>
